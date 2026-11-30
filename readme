@@ -1,0 +1,45 @@
+# Parque de Diversão
+
+Este programa recebe os dados de uma pessoa e verifica se ela pode entrar em um brinquedo. A idade é calculada na data da visita e arredondada para cima pelo ano; a altura é convertida de metros para centímetros.
+
+## Arquivos principais
+
+- `app.js`: recebe os dados pelo terminal e organiza a execução do programa.
+- `src/scripts/calculadoras.js`: calcula idade, faixa etária e conversão de altura.
+- `src/rules/rules.js`: compara os dados da pessoa com as regras do brinquedo.
+- `src/rules/rules.json`: guarda os brinquedos e suas restrições.
+- `package.json`: configura o comando para iniciar o programa.
+
+## Como executar
+
+É necessário ter o Node.js instalado. Abra o terminal nesta pasta e execute:
+
+```bash
+npm start -- "João" "06/10/2002" "1.975" "Casa Assombrada" "26/11/2021" "Carlos"
+```
+
+
+Os dados devem ser informados nesta ordem:
+
+1. Nome.
+2. Data de nascimento (`DD/MM/AAAA`).
+3. Altura em metros.
+4. Nome do brinquedo.
+5. Data da visita (`DD/MM/AAAA`).
+6. Nome do acompanhante.
+
+O acompanhante é obrigatório para crianças (menores de 18 anos) e idosos (65 anos ou mais). Para essas pessoas, se nenhum acompanhante for informado, o programa nega a entrada. A faixa de 18 a 25 anos é "Jovem Adulto"; de 26 a 64 anos, "Adulto".
+
+## Regras dos brinquedos
+
+- **Casa Assombrada:** idade acima de 18 anos e altura mínima de 170 cm.
+- **Montanha Russa:** altura mínima de 170 cm.
+- **Carrinho de bate-bate:** sem restrições.
+
+As regras estão em `src/rules/rules.json`:
+
+- Dentro de `Parque`, o primeiro item (`Parque[0]`) contém os brinquedos; o segundo (`Parque[1]`) contém a lista de restrições.
+- `Brinquedos` lista cada brinquedo e as regras que ele usa.
+- `Restricoes` guarda as regras no formato `X operador valor`. Neste projeto, a idade precisa ser maior que 18 anos e a altura precisa ser de pelo menos 170 cm.
+
+Por exemplo, `"regras": ["Altura"]` significa que o brinquedo verifica a altura da pessoa. A regra `"Idade"` é verificada da mesma forma.
